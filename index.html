@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The FBI Network — Faith. Business. Impact.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:ital,wght@0,600;0,800;0,900;1,900&family=Georgia:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0E1320;
+      --navy-mid: #1A2132;
+      --cream: #F6F7FA;
+      --parchment: #E6E9EF;
+      --gold: #C9D1DD;
+      --cobalt: #1F4FD8;
+      --cobalt-light: #5B86FF;
+      --silver: #C9D1DD;
+      --red: #C8102E;
+      --white: #FFFFFF;
+      --mono: 'Courier New', Courier, monospace;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--navy);
+      font-family: Georgia, serif;
+      line-height: 1.6;
+    }
+
+    /* HEADER — cream */
+    header {
+      background: var(--cream);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2.5rem;
+      border-bottom: 1px solid rgba(14,19,32,0.12);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.15em;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .nav-logo .eyebrow {
+      color: rgba(14,19,32,0.5);
+      font-size: 0.7rem;
+      display: block;
+      letter-spacing: 0.2em;
+      font-family: var(--mono);
+      font-weight: normal;
+    }
+    .nav-logo .network-name {
+      display: block;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      color: var(--red);
+      margin-top: 0.1rem;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--navy);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--red); }
+
+    /* HERO — navy */
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, rgba(91,134,255,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: 720px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-tagline {
+      font-family: Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: bold;
+      line-height: 1.35;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .hero-tagline em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-body {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.8;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+      padding: 1.5rem 2rem;
+      border-top: 1px solid rgba(91,134,255,0.25);
+      border-bottom: 1px solid rgba(91,134,255,0.25);
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .detail-item {
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .detail-label {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      min-width: 90px;
+      flex-shrink: 0;
+    }
+    .detail-value {
+      font-size: 0.85rem;
+      font-weight: bold;
+      color: var(--white);
+    }
+
+    /* SECTION SHELLS */
+    .section-cream {
+      background: var(--cream);
+      color: var(--navy);
+      padding: 5rem 2.5rem;
+    }
+    .section-navy {
+      background: var(--navy);
+      color: var(--white);
+      padding: 5rem 2.5rem;
+    }
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-inner-narrow {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .section-eyebrow {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+    .section-eyebrow.on-navy { color: var(--gold); }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.75rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 3rem;
+    }
+
+    /* PILLARS */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(14,19,32,0.1);
+    }
+    .pillar-card {
+      background: var(--navy);
+      color: var(--white);
+      padding: 2.5rem 2rem;
+      position: relative;
+    }
+    .pillar-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .pillar-card.faith::before { background: var(--gold); }
+    .pillar-card.business::before { background: var(--white); }
+    .pillar-card.impact::before { background: var(--red); }
+    .pillar-letter {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      line-height: 1;
+      opacity: 0.1;
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+    }
+    .pillar-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 1rem;
+    }
+    .pillar-desc {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+    }
+
+    /* COMBINED PILLARS + CULTURE */
+    .combo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .combo-col { display: flex; flex-direction: column; }
+    .combo-col-right {
+      border-left: 1px solid rgba(14,19,32,0.15);
+      padding-left: 2.5rem;
+    }
+    .pillars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5px;
+      background: rgba(14,19,32,0.1);
+      flex: 1;
+    }
+    .pillars-stack .pillar-card { flex: 1; }
+    .culture-card-tall {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    @media (max-width: 900px) {
+      .combo-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .combo-col-right { border-left: none; padding-left: 0; border-top: 1px solid rgba(14,19,32,0.15); padding-top: 1.5rem; }
+    }
+
+    /* CULTURE */
+    .culture-card {
+      background: var(--cream);
+      color: var(--navy);
+      padding: 3rem 3.5rem;
+      border: 1px solid rgba(14,19,32,0.12);
+      box-shadow: 0 2px 12px rgba(14,19,32,0.06);
+    }
+    .culture-quote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+      margin-bottom: 1.5rem;
+      color: var(--navy);
+    }
+    .culture-body {
+      font-size: 0.95rem;
+      color: rgba(14,19,32,0.8);
+      line-height: 1.8;
+    }
+    .culture-kicker {
+      margin-top: 1.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 0.08em;
+      color: var(--red);
+    }
+
+    /* MEETING STRUCTURE */
+    .structure-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5px;
+      background: rgba(14,19,32,0.1);
+    }
+    .structure-block {
+      background: var(--navy);
+      color: var(--white);
+      padding: 2.5rem;
+    }
+    .block-time {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .block-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.25rem;
+    }
+    .block-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .block-items li {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.75);
+      padding-left: 1rem;
+      border-left: 2px solid rgba(91,134,255,0.4);
+      line-height: 1.5;
+    }
+    .block-items li strong {
+      color: var(--gold);
+      display: block;
+      font-size: 0.8rem;
+      font-family: var(--mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    /* MOST WANTED TEASER */
+    .wanted-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(91,134,255,0.2);
+      margin-bottom: 2.5rem;
+    }
+    .wanted-card {
+      background: var(--cream);
+      color: var(--navy);
+      padding: 1.75rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .wanted-stamp {
+      position: absolute;
+      top: 1.1rem;
+      right: -1.5rem;
+      background: var(--red);
+      color: var(--white);
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      font-weight: bold;
+      letter-spacing: 0.25em;
+      padding: 0.25rem 2.5rem;
+      transform: rotate(20deg);
+    }
+    .wanted-photo {
+      width: 80px;
+      height: 90px;
+      background: rgba(14,19,32,0.06);
+      border: 1px solid rgba(14,19,32,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      position: relative;
+    }
+    .wanted-photo::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg, transparent, transparent 3px,
+        rgba(14,19,32,0.08) 3px, rgba(14,19,32,0.08) 4px
+      );
+    }
+    .wanted-silhouette {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: rgba(14,19,32,0.2);
+    }
+    .wanted-topic-label {
+      font-family: var(--mono);
+      font-size: 0.55rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.4rem;
+    }
+    .wanted-topic {
+      font-size: 0.95rem;
+      font-weight: bold;
+      color: var(--navy);
+      line-height: 1.4;
+      margin-bottom: 0.75rem;
+    }
+    .wanted-meta {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: rgba(14,19,32,0.4);
+      text-transform: uppercase;
+    }
+
+    .submit-topic-wrap {
+      text-align: center;
+      margin-top: 1rem;
+    }
+    .btn-submit {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--gold);
+      padding: 0.9rem 2.2rem;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-submit:hover { opacity: 0.85; }
+    .submit-note {
+      margin-top: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* LAUNCH MEETING GALLERY */
+    .launch-eyebrow-wrap { text-align: center; margin-bottom: 0.5rem; }
+    .launch-intro {
+      text-align: center;
+      color: rgba(14,19,32,0.7);
+      font-size: 0.95rem;
+      max-width: 640px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+    .launch-featured {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 0;
+      background: var(--navy);
+      margin-bottom: 1.5px;
+      align-items: stretch;
+    }
+    .launch-featured-img {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      object-fit: contain;
+      background: var(--navy);
+      padding: 1rem;
+      display: block;
+    }
+    .launch-featured-caption {
+      color: var(--white);
+      padding: 2.5rem 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 3px solid var(--gold);
+    }
+    .launch-featured-kicker {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .launch-featured-quote {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.9rem;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      color: var(--white);
+    }
+    .launch-featured-credit {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-top: 1.25rem;
+    }
+    .launch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(14,19,32,0.1);
+    }
+    .launch-grid img {
+      width: 100%;
+      height: 260px;
+      object-fit: contain;
+      display: block;
+      background: var(--navy);
+      padding: 0.5rem;
+    }
+    .launch-thanks {
+      text-align: center;
+      margin-top: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(14,19,32,0.15);
+    }
+    .launch-thanks-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+      color: var(--navy);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .launch-thanks-text .accent { color: var(--red); white-space: nowrap; }
+    @media (max-width: 700px) {
+      .launch-thanks-text { font-size: 1.6rem; }
+      .launch-thanks-text .accent { white-space: normal; }
+    }
+
+    @media (max-width: 900px) {
+      .launch-featured { grid-template-columns: 1fr; }
+      .launch-featured-img { min-height: 260px; }
+      .launch-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .launch-grid { grid-template-columns: 1fr; }
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--cream);
+      padding: 2rem 2.5rem;
+      border-top: 1px solid rgba(14,19,32,0.12);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-brand {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(14,19,32,0.55);
+    }
+    .footer-brand a { color: var(--red); text-decoration: none; }
+    .footer-left { justify-self: start; }
+    .footer-center { justify-self: center; }
+    .footer-right { justify-self: end; }
+
+    @media (max-width: 700px) {
+      footer { grid-template-columns: 1fr; text-align: center; }
+      .footer-left, .footer-center, .footer-right { justify-self: center; }
+    }
+
+    @media (max-width: 900px) {
+      .pillars-grid, .structure-grid, .wanted-grid { grid-template-columns: 1fr; }
+      .hero-details { grid-template-columns: repeat(2, auto); gap: 1.5rem; }
+    }
+    @media (max-width: 700px) {
+      header { flex-direction: column; gap: 1rem; align-items: flex-start; }
+      .hero-tagline { font-size: 1.25rem; }
+      .culture-card { padding: 2rem 1.5rem; }
+    }
+
+    /* NEW WORDMARK */
+    .wordmark { text-decoration: none; display: grid; grid-template-columns: auto auto; align-items: end; column-gap: 0.35rem; line-height: 1; }
+    .wm-fbi { font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; font-size: 2rem; color: var(--cobalt); letter-spacing: -0.02em; }
+    .wm-net { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.45rem; color: #1A1A1A; padding-bottom: 0.12rem; border-bottom: 3px solid var(--red); }
+    .wm-tag { grid-column: 1 / -1; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.55rem; letter-spacing: 0.28em; text-transform: uppercase; color: #1A1A1A; margin-top: 0.45rem; }
+    .wm-tag i { font-style: normal; color: var(--red); padding: 0 0.2rem; }
+
+    /* RELAUNCH HERO */
+    .hero { flex-direction: column; justify-content: flex-start; padding: 0 0 4.5rem; min-height: auto; background: #0B0F1C; }
+    .hero::before { background: radial-gradient(ellipse at 20% 85%, rgba(200,16,46,0.18) 0%, transparent 55%), radial-gradient(ellipse at 80% 85%, rgba(31,79,216,0.22) 0%, transparent 55%); }
+    .hero-banner { width: 100%; max-width: 1400px; display: block; margin: 0 auto; position: relative; z-index: 1;
+      -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
+    .hero-inner { max-width: 860px; padding: 0 1.5rem; margin-top: -0.5rem; }
+    .relaunch-badge { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: #fff; padding: 0.45rem 1.1rem; border: 1px solid rgba(201,209,221,0.5); border-radius: 999px; margin-bottom: 1.25rem; }
+    .hero-script { font-family: 'Montserrat', sans-serif; font-weight: 900; font-style: italic; text-transform: uppercase; letter-spacing: -0.01em; font-size: clamp(2rem, 5.5vw, 3.6rem); line-height: 1.1; color: #fff; margin-bottom: 1.25rem; }
+    .hero-script .lost { color: #FF2D4B; text-shadow: 0 0 22px rgba(200,16,46,0.6); }
+    .hero-script .launched { color: #fff; text-shadow: 0 0 22px rgba(91,134,255,0.9); }
+    .hero-lede { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 1.1rem; line-height: 1.7; color: rgba(255,255,255,0.85); max-width: 640px; margin: 0 auto 2.25rem; }
+    .hero-lede strong { color: #fff; font-weight: 800; }
+    .launch-pill { display: inline-block; background: var(--red); color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.18em; text-transform: uppercase; padding: 0.55rem 1.75rem; border-radius: 999px; position: relative; z-index: 2; margin-bottom: -1.1rem; box-shadow: 0 6px 20px rgba(200,16,46,0.45); }
+    .launch-bar { display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap; background: linear-gradient(180deg, #2A5CF0, #1A43C2); border: 1px solid rgba(201,209,221,0.55); border-radius: 18px; padding: 1.9rem 2rem 1.4rem; color: #fff; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.15rem; box-shadow: 0 14px 40px rgba(31,79,216,0.35); margin-bottom: 2.25rem; text-align: left; }
+    .lb-label { display: block; font-weight: 600; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.7); margin-bottom: 0.2rem; }
+    .lb-divider { width: 1px; align-self: stretch; background: rgba(255,255,255,0.35); }
+    .btn-cta { display: inline-block; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1rem; letter-spacing: 0.18em; text-transform: uppercase; color: #fff; text-decoration: none; padding: 1.05rem 2.8rem; border-radius: 999px; background: linear-gradient(90deg, #C8102E, #E0183A 45%, #1F4FD8); box-shadow: 0 0 0 1px rgba(255,255,255,0.35) inset, 0 10px 30px rgba(200,16,46,0.35), 0 10px 30px rgba(31,79,216,0.3); transition: transform 0.2s, box-shadow 0.2s; }
+    .btn-cta:hover { transform: translateY(-2px); }
+    .cta-note { margin-top: 0.75rem; font-family: 'Montserrat', sans-serif; font-size: 0.75rem; color: rgba(255,255,255,0.55); letter-spacing: 0.05em; }
+    .hero-verbs { margin-top: 2.75rem; font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--silver); }
+    .hero-verbs i { font-style: normal; color: var(--red); padding: 0 0.6rem; }
+    .intro-section { padding-top: 4.5rem; padding-bottom: 4rem; }
+    .intro-body { font-size: 1.05rem; color: rgba(14,19,32,0.78); line-height: 1.85; }
+    .section-title { font-family: 'Montserrat', sans-serif; font-weight: 900; letter-spacing: -0.01em; font-size: 2.3rem; line-height: 1.15; }
+    .pillar-card.faith::before { background: var(--cobalt); height: 4px; }
+    .pillar-card.business::before { background: var(--silver); height: 4px; }
+    .pillar-card.impact::before { background: var(--red); height: 4px; }
+    .launch-featured-caption { border-left-color: var(--red); }
+    @media (max-width: 700px) {
+      .launch-bar { flex-direction: column; gap: 0.9rem; text-align: center; }
+      .lb-divider { width: 60%; height: 1px; align-self: center; }
+      .hero-verbs i { padding: 0 0.3rem; }
+      .section-title { font-size: 1.8rem; }
+    }
+
+    /* LAUNCH THE WEEK */
+    .launch-week { background: #0B0F1C; color: #fff; padding: 5.5rem 2.5rem; position: relative; overflow: hidden; }
+    .launch-week::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse at 10% 0%, rgba(200,16,46,0.16) 0%, transparent 50%), radial-gradient(ellipse at 90% 100%, rgba(31,79,216,0.22) 0%, transparent 50%); }
+    .launch-week .section-inner { position: relative; z-index: 1; }
+    .section-eyebrow.on-dark { color: var(--silver); }
+    .section-title.on-dark { color: #fff; margin-bottom: 1rem; }
+    .lw-intro { font-family: 'Montserrat', sans-serif; font-weight: 600; color: rgba(255,255,255,0.8); max-width: 640px; margin: 0 auto 3rem; line-height: 1.75; }
+    .lw-questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-bottom: 4rem; }
+    .lw-q { background: rgba(255,255,255,0.04); border: 1px solid rgba(201,209,221,0.22); border-radius: 16px; padding: 2rem 1.75rem; position: relative; overflow: hidden; }
+    .lw-q::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+    .q-red::before { background: var(--red); box-shadow: 0 0 18px rgba(200,16,46,0.8); }
+    .q-silver::before { background: linear-gradient(90deg, #8D96A6, #F2F4F7, #8D96A6); }
+    .q-blue::before { background: var(--cobalt); box-shadow: 0 0 18px rgba(31,79,216,0.9); }
+    .lw-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2.6rem; line-height: 1; color: rgba(255,255,255,0.12); margin-bottom: 0.5rem; }
+    .lw-qtitle { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 1.45rem; margin-bottom: 0.75rem; }
+    .q-red .lw-qtitle { color: #FF3B57; }
+    .q-silver .lw-qtitle { color: #E6E9EF; }
+    .q-blue .lw-qtitle { color: var(--cobalt-light); }
+    .lw-q p { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.7; }
+    .lw-agenda-title { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--silver); text-align: center; margin-bottom: 1.5rem; }
+    .lw-agenda { max-width: 860px; margin: 0 auto; border-top: 1px solid rgba(201,209,221,0.2); }
+    .lw-row { display: grid; grid-template-columns: 70px 210px 1fr; gap: 1.25rem; align-items: baseline; padding: 1.15rem 0.5rem; border-bottom: 1px solid rgba(201,209,221,0.2); }
+    .lw-time { font-family: 'Montserrat', sans-serif; font-weight: 800; color: var(--cobalt-light); }
+    .lw-seg { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.05rem; color: #fff; }
+    .lw-seg span { display: inline-flex; align-items: center; justify-content: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; font-size: 0.8rem; margin-right: 0.4rem; color: #fff; }
+    .tag-f { background: var(--cobalt); } .tag-b { background: #59616F; } .tag-i { background: var(--red); }
+    .lw-desc { font-size: 0.95rem; color: rgba(255,255,255,0.75); line-height: 1.65; }
+    .lw-desc strong { color: #fff; }
+    @media (max-width: 900px) {
+      .lw-questions { grid-template-columns: 1fr; }
+      .lw-row { grid-template-columns: 60px 1fr; }
+      .lw-desc { grid-column: 2; }
+      .launch-week { padding: 4rem 1.5rem; }
+    }
+
+    /* JOIN FORM */
+    .join-section { background: var(--cream); padding: 5.5rem 2.5rem; }
+    .join-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 3.5rem; align-items: center; }
+    .join-copy p { font-size: 1.05rem; color: rgba(14,19,32,0.78); line-height: 1.8; margin-bottom: 1.5rem; }
+    .join-points { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; font-family: 'Montserrat', sans-serif; font-weight: 700; color: #1A1A1A; }
+    .join-points span { display: inline-flex; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--cobalt); color: #fff; align-items: center; justify-content: center; font-size: 0.75rem; margin-right: 0.5rem; }
+    .join-form { background: #fff; border-radius: 18px; padding: 2.25rem; box-shadow: 0 18px 50px rgba(14,19,32,0.12); border-top: 5px solid var(--red); display: flex; flex-direction: column; gap: 1rem; }
+    .join-form label { display: flex; flex-direction: column; gap: 0.35rem; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.8rem; color: #1A1A1A; }
+    .join-form label em { font-style: normal; font-weight: 600; color: rgba(14,19,32,0.5); }
+    .join-form input, .join-form select, .join-form textarea { font: inherit; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.95rem; padding: 0.75rem 0.9rem; border: 1.5px solid #D5DAE3; border-radius: 10px; background: #F9FAFC; color: #1A1A1A; }
+    .join-form input:focus, .join-form select:focus, .join-form textarea:focus { outline: none; border-color: var(--cobalt); background: #fff; box-shadow: 0 0 0 3px rgba(31,79,216,0.15); }
+    .jf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .jf-submit { border: none; cursor: pointer; margin-top: 0.5rem; width: 100%; }
+    .jf-submit:disabled { opacity: 0.7; cursor: wait; }
+    .jf-status { font-family: 'Montserrat', sans-serif; font-size: 0.85rem; color: var(--red); text-align: center; }
+    .jf-thanks { text-align: center; padding: 2rem 0.5rem; }
+    .jf-thanks-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2rem; color: var(--cobalt); margin-bottom: 0.75rem; }
+    .jf-thanks p { color: rgba(14,19,32,0.75); line-height: 1.7; }
+    @media (max-width: 900px) {
+      .join-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .join-section { padding: 4rem 1.25rem; }
+      .jf-row { grid-template-columns: 1fr; }
+      .join-form { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div style="display:flex;align-items:center;gap:0.85rem;">
+      <a href="index.html" class="wordmark" aria-label="FBI Network home"><span class="wm-fbi">FBI</span><span class="wm-net">NETWORK</span><span class="wm-tag">Faith <i>|</i> Business <i>|</i> Impact</span></a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="agents.html">Change Agents</a></li>
+    </ul>
+  </header>
+
+  <!-- HERO — relaunch -->
+  <section class="hero" id="about">
+    <img src="fbi-relaunch-banner.jpg" alt="FBI Network — Faith, Business, Impact" class="hero-banner" />
+    <div class="hero-inner">
+      <div class="relaunch-badge">FBI Network Is Back!</div>
+      <div class="hero-script">From <span class="lost">LOST</span> to <span class="launched">LAUNCHED</span></div>
+      <p class="hero-lede">A virtual community where <strong>faith</strong>, <strong>business</strong>, and <strong>real connection</strong> come together to create a greater <strong>impact</strong> in our communities.</p>
+
+      <div class="launch-pill">Launching Online</div>
+      <div class="launch-bar">
+        <div><span class="lb-label">Date</span>Sunday, January 3, 2027</div>
+        <div class="lb-divider"></div>
+        <div><span class="lb-label">Time</span>6:00 – 7:30 PM CST</div>
+        <div class="lb-divider"></div>
+        <div><span class="lb-label">Where</span>Google Meet</div>
+      </div>
+
+      <a class="btn-cta" href="#join">Save My Seat</a>
+      <div class="cta-note">We'll send a Google Meet invite straight to your calendar.</div>
+
+      <div class="hero-verbs">Connect <i>|</i> Share <i>|</i> Collaborate <i>|</i> Make an Impact</div>
+    </div>
+  </section>
+
+  <!-- WHO WE ARE -->
+  <section class="section-cream intro-section">
+    <div class="section-inner-narrow" style="text-align:center;">
+      <div class="section-eyebrow">Who We Are</div>
+      <div class="section-title" style="margin-bottom:1.25rem;">A covenant community for founders, entrepreneurs &amp; people <span style="color:var(--red);">in pivot.</span></div>
+      <p class="intro-body">
+        There's a specific kind of loneliness that comes with building something. Church feeds your soul. Family loves you. But when you're in the middle of a pivot, bootstrapping a dream, or just trying to make payroll, you need people who get it. The FBI Network is that room. We pray together. We hold each other accountable. And we show up the next week to celebrate what moved.<br/><br/><strong style="color:var(--navy);">Now we're going online.</strong> To make room for everyone's schedule (families, jobs, and businesses), FBI Network now meets virtually every Sunday night, so you can join from wherever you are.
+      </p>
+    </div>
+  </section>
+
+  <!-- HOW WE LAUNCH THE WEEK -->
+  <section class="launch-week">
+    <div class="section-inner">
+      <div style="text-align:center;">
+        <div class="section-eyebrow on-dark">Every Sunday Night</div>
+        <div class="section-title on-dark">How We Launch the Week</div>
+        <p class="lw-intro">We come together as a faith community, pray in agreement for one another, and launch the week. Then we come back the next Sunday to celebrate what God did.</p>
+      </div>
+
+      <div class="lw-questions">
+        <div class="lw-q q-red">
+          <div class="lw-num">01</div>
+          <div class="lw-qtitle">What moved?</div>
+          <p>Last week's wins, answered prayers, and progress. We start every Sunday with praise reports.</p>
+        </div>
+        <div class="lw-q q-silver">
+          <div class="lw-num">02</div>
+          <div class="lw-qtitle">What's the mission?</div>
+          <p>Your one goal for this week. Land the interview, finish the plan, make the calls, take the first step.</p>
+        </div>
+        <div class="lw-q q-blue">
+          <div class="lw-num">03</div>
+          <div class="lw-qtitle">What's in the way?</div>
+          <p>A job search, a business idea that's stuck, a need. Whatever it is, we come into agreement in prayer over it together.</p>
+        </div>
+      </div>
+
+      <div class="lw-agenda-title">The Sunday Night Flow</div>
+      <div class="lw-agenda">
+        <div class="lw-row"><div class="lw-time">6:00</div><div class="lw-seg">Open</div><div class="lw-desc">Opening prayer, "blessed and highly favored," and a welcome for every new face.</div></div>
+        <div class="lw-row"><div class="lw-time">6:10</div><div class="lw-seg"><span class="tag-f">F</span> Faith</div><div class="lw-desc">The Word: one scripture, unpacked together. Then this week's <strong>FBI's Most Wanted</strong> speaker shares a testimony or blueprint.</div></div>
+        <div class="lw-row"><div class="lw-time">6:30</div><div class="lw-seg"><span class="tag-b">B</span> The Weekly Launch</div><div class="lw-desc">Each person answers the three questions, and we pray in agreement over each other's week.</div></div>
+        <div class="lw-row"><div class="lw-time">7:00</div><div class="lw-seg"><span class="tag-i">I</span> Impact</div><div class="lw-desc">Back together to share highlights and make connections. "I know someone hiring." "I can help with that." Plus our monthly community Impact Mission.</div></div>
+        <div class="lw-row"><div class="lw-time">7:15</div><div class="lw-seg">Launch Prayer</div><div class="lw-desc">We pray in agreement over the week ahead. The Most Wanted speaker passes the baton to next week's speaker. Get your hopes up!</div></div>
+      </div>
+
+      <div style="text-align:center;margin-top:3rem;">
+        <a class="btn-cta" href="#join">Save My Seat</a>
+        <div class="cta-note">Sundays · 6:00 – 7:30 PM CST · Google Meet</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOIN / SIGNUP -->
+  <section class="join-section" id="join">
+    <div class="join-inner">
+      <div class="join-copy">
+        <div class="section-eyebrow">Save Your Seat</div>
+        <div class="section-title" style="margin-bottom:1rem;">Join Us Sunday Night</div>
+        <p>FBI Network meets every Sunday, 6:00 – 7:30 PM CST, on Google Meet. Share your email and we'll send you a calendar invitation, so the meeting link shows up right on your calendar every week.</p>
+        <ul class="join-points">
+          <li><span>✓</span> Free to join</li>
+          <li><span>✓</span> Join from your phone or computer</li>
+          <li><span>✓</span> First gathering: Sunday, January 3, 2027</li>
+        </ul>
+      </div>
+
+      <form class="join-form" id="joinForm" action="https://formsubmit.co/ask@susygordon.com" method="POST">
+        <input type="hidden" name="_subject" value="New FBI Network Sunday signup" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+        <div class="jf-row">
+          <label><span>First name</span><input type="text" name="First name" required /></label>
+          <label><span>Last name</span><input type="text" name="Last name" required /></label>
+        </div>
+        <label><span>Email <em>(for your Google Calendar invite)</em></span><input type="email" name="email" required /></label>
+        <label><span>Phone <em>(optional)</em></span><input type="tel" name="Phone" /></label>
+        <label><span>What brings you to FBI?</span>
+          <select name="What brings you">
+            <option value="">Choose one</option>
+            <option>I'm growing my business</option>
+            <option>I have a business idea</option>
+            <option>I'm looking for a job or a new direction</option>
+            <option>I'm looking for faith and fellowship</option>
+            <option>I'd like to be a Most Wanted speaker</option>
+          </select>
+        </label>
+        <label><span>Anything we can pray with you about? <em>(optional)</em></span><textarea name="Prayer request" rows="3"></textarea></label>
+        <button type="submit" class="btn-cta jf-submit">Save My Seat</button>
+        <div class="jf-status" id="joinStatus" role="status"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- INAUGURAL LAUNCH MEETING GALLERY -->
+  <section class="section-cream">
+    <div class="section-inner">
+      <div class="launch-eyebrow-wrap">
+        <div class="section-eyebrow" style="justify-content:center;display:flex;">Where It All Started · Monday, July 6, 2026</div>
+      </div>
+      <div class="section-title" style="text-align:center;">The Inaugural Launch Meeting</div>
+      <p class="launch-intro">Come as you are. That's the invitation, and that's exactly who showed up — notebooks in hand, prayers in the box, and a room full of people ready to be seen.</p>
+
+      <div class="launch-featured">
+        <img src="launch-10-featured-daughter.jpg" alt="A Change Agent holding his daughter at the FBI Network launch meeting" class="launch-featured-img" />
+        <div class="launch-featured-caption">
+          <div class="launch-featured-kicker">Come As You Are</div>
+          <div class="launch-featured-quote">He didn't just show up — he showed up with his daughter in tow. That's the FBI Network.</div>
+          <div class="launch-featured-credit">Justin Bradley — Organizer &amp; Photographer, 1 Million Cups Arlington</div>
+        </div>
+      </div>
+
+      <div class="launch-grid">
+        <img src="launch-04-susy.jpg" alt="Susy Gordon, founder of the FBI Network" />
+        <img src="launch-05-writing.jpg" alt="A Change Agent filling out her weekly notebook" />
+        <img src="launch-07-twomen.jpg" alt="Two Change Agents connecting at the table" />
+        <img src="launch-06-stroller.jpg" alt="Change Agents in conversation at the FBI Network launch" />
+        <img src="launch-08-laughing.jpg" alt="A Change Agent sharing a laugh at the table" />
+        <img src="launch-09-loft.jpg" alt="Inside the Summer Moon Coffee loft where the FBI Network meets" />
+        <img src="launch-01-notebooks.jpg" alt="Spiral notebooks prepared for each member" />
+        <img src="launch-02-prayerbox.jpg" alt="The FBI Network prayer request box" />
+        <img src="launch-03-bible.jpg" alt="A Bible open on the table during the launch meeting" />
+      </div>
+
+      <div class="launch-thanks">
+        <div class="launch-thanks-text">Thank you to all the Change Agents who showed up — and to those who couldn't make it this time.<br/><span class="accent">To make room for everyone's schedule, we're going online every Sunday night, and there's a seat for you.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS + CULTURE — combined side-by-side -->
+  <section class="section-cream">
+    <div class="section-inner">
+      <div class="combo-grid">
+        <div class="combo-col">
+          <div class="section-eyebrow">The Three Pillars</div>
+          <div class="section-title">What We Bring to the Table</div>
+          <div class="pillars-stack">
+            <div class="pillar-card faith">
+              <div class="pillar-letter">F</div>
+              <div class="pillar-name">Faith</div>
+              <div class="pillar-desc">A scripture or word you're standing on for the week.</div>
+            </div>
+            <div class="pillar-card business">
+              <div class="pillar-letter">B</div>
+              <div class="pillar-name">Business</div>
+              <div class="pillar-desc">A tool, win, or lesson worth sharing with the room.</div>
+            </div>
+            <div class="pillar-card impact">
+              <div class="pillar-letter">I</div>
+              <div class="pillar-name">Impact</div>
+              <div class="pillar-desc">One specific act you commit to in your community.</div>
+            </div>
+          </div>
+        </div>
+        <div class="combo-col combo-col-right">
+          <div class="section-eyebrow">What Makes FBI Different</div>
+          <div class="section-title">Show Up And Find Out.</div>
+          <div class="culture-card culture-card-tall">
+            <div class="culture-quote">Every person in this room is seen, supported, and held to something greater.</div>
+            <p class="culture-body">
+              We are founders, entrepreneurs, and builders who show up for each other week over week. We bring our faith, our hustle, and our commitment to impact — and we hold each other accountable to the goals we set the week before.<br/><br/>
+              We are individually building our own businesses, but together we are making an impact on our community, our city, and beyond.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand footer-left"><a href="https://www.SusyGordon.com">www.SusyGordon.com</a></div>
+    <div class="footer-brand footer-center">The FBI Network — Faith • Business • Impact</div>
+    <div class="footer-brand footer-right">Powered by <a href="https://megamissionmedia.com/">Mega Mission Media</a></div>
+  </footer>
+
+
+  <script>
+    (function () {
+      var form = document.getElementById('joinForm');
+      var status = document.getElementById('joinStatus');
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = form.querySelector('button');
+        btn.disabled = true; btn.textContent = 'Sending…';
+        fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+          method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form)
+        }).then(function (r) { return r.json(); }).then(function (d) {
+          if (d && (d.success === true || d.success === 'true')) {
+            form.innerHTML = '<div class="jf-thanks"><div class="jf-thanks-title">You\'re in!</div><p>Watch your inbox for a Google Calendar invitation to FBI Network Sunday nights. We can\'t wait to launch the week with you.</p></div>';
+          } else { throw new Error(); }
+        }).catch(function () {
+          btn.disabled = false; btn.textContent = 'Save My Seat';
+          status.textContent = 'Something went wrong. Please try again, or email ask@susygordon.com.';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
