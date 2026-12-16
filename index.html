@@ -531,7 +531,7 @@
       max-width: 780px;
       margin: 0 auto;
     }
-    .launch-thanks-text .accent { color: var(--red); white-space: nowrap; }
+    .launch-thanks-text .accent { color: var(--red); white-space: normal; display: block; max-width: 720px; margin: 0.5rem auto 0; }
     @media (max-width: 700px) {
       .launch-thanks-text { font-size: 1.6rem; }
       .launch-thanks-text .accent { white-space: normal; }
@@ -680,11 +680,40 @@
     .jf-thanks-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2rem; color: var(--cobalt); margin-bottom: 0.75rem; }
     .jf-thanks p { color: rgba(14,19,32,0.75); line-height: 1.7; }
     @media (max-width: 900px) {
-      .join-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .join-inner { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
       .join-section { padding: 4rem 1.25rem; }
       .jf-row { grid-template-columns: 1fr; }
       .join-form { padding: 1.5rem; }
     }
+
+    /* ===== FONT SYSTEM: match the Change Agents page =====
+       Headlines: Bebas Neue · Labels/buttons: typewriter mono · Body: Georgia */
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-weight: normal; letter-spacing: 0.05em; font-size: 2.75rem; line-height: 1.1; }
+    .hero-script { font-family: 'Bebas Neue', sans-serif; font-weight: normal; font-style: normal; text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1; }
+    .relaunch-badge, .launch-pill, .btn-cta, .hero-verbs, .lb-label, .cta-note,
+    .lw-agenda-title, .lw-time, .join-points, .join-form label, .jf-status {
+      font-family: var(--mono); font-weight: bold;
+    }
+    .relaunch-badge { font-size: 0.7rem; letter-spacing: 0.3em; }
+    .launch-pill { font-size: 0.85rem; letter-spacing: 0.25em; }
+    .btn-cta { font-size: 0.85rem; letter-spacing: 0.25em; }
+    .hero-verbs { font-size: 0.7rem; letter-spacing: 0.3em; }
+    .cta-note { font-weight: normal; font-size: 0.7rem; letter-spacing: 0.1em; }
+    .launch-bar { font-family: 'Bebas Neue', sans-serif; font-weight: normal; font-size: 1.75rem; letter-spacing: 0.05em; }
+    .lb-label { font-size: 0.6rem; letter-spacing: 0.25em; }
+    .hero-lede, .lw-intro { font-family: Georgia, serif; font-weight: normal; font-size: 1.1rem; }
+    .hero-lede strong { font-weight: bold; }
+    .lw-num, .lw-qtitle, .lw-seg, .jf-thanks-title { font-family: 'Bebas Neue', sans-serif; font-weight: normal; letter-spacing: 0.05em; }
+    .lw-qtitle { font-size: 2rem; }
+    .lw-seg { font-size: 1.45rem; }
+    .lw-seg span { font-family: var(--mono); font-weight: bold; }
+    .lw-agenda-title { font-size: 0.7rem; }
+    .join-points { font-size: 0.85rem; letter-spacing: 0.05em; }
+    .join-form label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
+    .join-form label em { text-transform: none; letter-spacing: 0; font-family: Georgia, serif; font-style: italic; font-weight: normal; }
+    .join-form input, .join-form select, .join-form textarea { font-family: Georgia, serif; font-weight: normal; }
+    .jf-thanks-title { font-size: 2.6rem; }
+    @media (max-width: 700px) { .section-title { font-size: 2.1rem; } .launch-bar { font-size: 1.5rem; } }
   </style>
 </head>
 <body>
@@ -823,7 +852,7 @@
   <section class="section-cream">
     <div class="section-inner">
       <div class="launch-eyebrow-wrap">
-        <div class="section-eyebrow" style="justify-content:center;display:flex;">Where It All Started · Monday, July 6, 2026</div>
+        <div class="section-eyebrow" style="justify-content:center;display:flex;">Where It All Started</div>
       </div>
       <div class="section-title" style="text-align:center;">The Inaugural Launch Meeting</div>
       <p class="launch-intro">Come as you are. That's the invitation, and that's exactly who showed up — notebooks in hand, prayers in the box, and a room full of people ready to be seen.</p>
