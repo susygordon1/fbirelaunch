@@ -714,6 +714,13 @@
     .join-form input, .join-form select, .join-form textarea { font-family: Georgia, serif; font-weight: normal; }
     .jf-thanks-title { font-size: 2.6rem; }
     @media (max-width: 700px) { .section-title { font-size: 2.1rem; } .launch-bar { font-size: 1.5rem; } }
+
+    /* Hero image carries the headline on larger screens; typed version shows on phones */
+    .mobile-only { display: none; }
+    .hero-inner { margin-top: 1.5rem; }
+    .hero-banner { -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); mask-image: linear-gradient(to bottom, #000 90%, transparent 100%); }
+    .relaunch-badge { display: table; margin: 0 auto 1.75rem; }
+    @media (max-width: 700px) { .mobile-only { display: block; } }
   </style>
 </head>
 <body>
@@ -730,11 +737,11 @@
 
   <!-- HERO — relaunch -->
   <section class="hero" id="about">
-    <img src="fbi-relaunch-banner.jpg" alt="FBI Network — Faith, Business, Impact" class="hero-banner" />
+    <img src="fbi-hero.jpg" alt="FBI Network — From LOST to LAUNCHED. An open community for dreamers, doers, and anyone ready to turn ideas into impact. Build your faith, grow your business, create community impact." class="hero-banner" />
     <div class="hero-inner">
       <div class="relaunch-badge">FBI Network Is Back!</div>
-      <div class="hero-script">From <span class="lost">LOST</span> to <span class="launched">LAUNCHED</span></div>
-      <p class="hero-lede">A virtual community where <strong>faith</strong>, <strong>business</strong>, and <strong>real connection</strong> come together to create a greater <strong>impact</strong> in our communities.</p>
+      <div class="hero-script mobile-only">From <span class="lost">LOST</span> to <span class="launched">LAUNCHED</span></div>
+      <p class="hero-lede mobile-only">An open community for <strong>dreamers</strong>, <strong>doers</strong>, and anyone ready to turn ideas into <strong>impact</strong>.</p>
 
       <div class="launch-pill">Launching Online</div>
       <div class="launch-bar">
